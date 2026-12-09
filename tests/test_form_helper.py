@@ -4,6 +4,8 @@ import pytest
 from crispy_forms.bootstrap import (
     AppendedText,
     FieldWithButtons,
+    InlineCheckboxes,
+    InlineRadios,
     PrependedAppendedText,
     PrependedText,
     StrictButton,
@@ -20,7 +22,13 @@ from django.test import override_settings
 from django.test.html import parse_html
 from django.urls import reverse
 
-from .forms import SampleForm, SampleForm7, SampleForm8, SampleFormWithMedia
+from .forms import (
+    CheckboxesSampleForm,
+    SampleForm,
+    SampleForm7,
+    SampleForm8,
+    SampleFormWithMedia,
+)
 from .utils import parse_expected, parse_form
 
 CONVERTERS = {
@@ -529,6 +537,25 @@ def test_form_show_labels():
 
     html = render_crispy_form(form)
     assert html.count("<label") == 0
+
+
+def test_form_show_labels_inline_radios_and_checkboxes():
+    form = CheckboxesSampleForm()
+    form.helper = FormHelper()
+    form.helper.layout = Layout(
+        InlineRadios("inline_radios"), InlineCheckboxes("checkboxes")
+    )
+
+    html = render_crispy_form(form)
+    assert "Inline radios" in html
+    assert "Checkboxes" in html
+
+    form.helper.form_show_labels = False
+
+    html = render_crispy_form(form)
+    assert "Inline radios" not in html
+    assert "Checkboxes" not in html
+    assert html.count("custom-control-inline") == 5
 
 
 def test_label_class_and_field_class_bs4():
