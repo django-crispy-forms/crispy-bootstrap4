@@ -3,6 +3,7 @@
 ## Next Release (TBC)
 * Confirmed support for Django 6.1.
 * Confirmed support for Python 3.15.
+* Fixed `TemplateDoesNotExist` for `bootstrap4/multifield.html` when rendering a `MultiField` layout object, by adding the missing template. The `MultiField` container now renders as a `form-row`.
 
 ## 2026.2 (2026-02-11)
 * Removed support for Django 4.2, 5.0 and 5.1. 
