@@ -20,7 +20,14 @@ from crispy_forms.bootstrap import (
     TabHolder,
 )
 from crispy_forms.helper import FormHelper
-from crispy_forms.layout import HTML, Field, Layout, MultiWidgetField, Submit
+from crispy_forms.layout import (
+    HTML,
+    Field,
+    Layout,
+    MultiField,
+    MultiWidgetField,
+    Submit,
+)
 from crispy_forms.utils import render_crispy_form
 from django import forms
 from django.template import Context, Template
@@ -396,6 +403,22 @@ class TestBootstrapLayoutObjects:
         )
         assert parse_form(form) == parse_expected(
             "bootstrap4/test_layout_objects/test_field_with_buttons.html"
+        )
+
+    def test_multifield(self):
+        form = SampleForm()
+        form.helper = FormHelper()
+        form.helper.layout = Layout(
+            MultiField(
+                "Contact details",
+                "first_name",
+                "last_name",
+                css_id="contact-multifield",
+                css_class="extra-class",
+            )
+        )
+        assert parse_form(form) == parse_expected(
+            "bootstrap4/test_layout_objects/test_multifield.html"
         )
 
     def test_hidden_fields(self):
